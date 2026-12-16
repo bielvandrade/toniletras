@@ -438,16 +438,30 @@ function renderGallery(filtro = "todos") {
   });
 }
 
+const galleryHint = document.getElementById("gallery-hint");
+let activeFilter = null;
+
 filterButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
+    const clickedFilter = btn.dataset.filter;
+
+    if (activeFilter === clickedFilter) {
+      activeFilter = null;
+      btn.classList.remove("active");
+      galleryGrid.innerHTML = "";
+      if (galleryHint) galleryHint.classList.remove("hidden");
+      return;
+    }
+
+    activeFilter = clickedFilter;
     filterButtons.forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
-    renderGallery(btn.dataset.filter);
+    if (galleryHint) galleryHint.classList.add("hidden");
+    renderGallery(clickedFilter);
   });
 });
 
 renderCarousel();
-renderGallery("todos");
 
 // ================= FORMULÁRIO -> WHATSAPP =================
 const quoteForm = document.getElementById("quote-form");
