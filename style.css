@@ -862,3 +862,24 @@ ul {
   transform: translateY(0);
   pointer-events: auto;
 }
+
+/* ================= GALERIA RECOLHÍVEL ================= */
+.filter-buttons {
+  margin-bottom: 18px;
+}
+
+.gallery-hint {
+  font-family: 'Montserrat', sans-serif;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #00b7ff;
+  margin-bottom: 8px;
+}
+
+.gallery-hint.hidden {
+  display: none;
+}
+
+.gallery-grid:not(:empty) {
+  margin-top: 28px;
+}
